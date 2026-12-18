@@ -1,0 +1,32 @@
+[project]
+name = "mcp-infra-server"
+version = "0.1.0"
+description = "A secure AWS infrastructure management MCP server built with Python."
+readme = "README.md"
+authors = [
+    { name = "Aden Ibrahim", email = "ibrahimaden17@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.45.3",
+    "botocore[crt]>=1.45.3",
+    "fastmcp>=4.2.10",
+    "pydantic-settings>=2.16.4",
+]
+
+[project.scripts]
+mcp-infra-server = "mcp_infra_server:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
